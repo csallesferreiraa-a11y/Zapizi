@@ -8787,7 +8787,7 @@ const CASA_AREAS={limpeza:'Limpeza',contas:'Contas',pet:'Olívia',manut:'Manuten
 const CASA_REP={'':'Não repete',weekly:'Toda semana',biweekly:'A cada 15 dias',monthly:'Todo mês'};
 const CASA_SUG=[['Lavar roupa','limpeza','weekly'],['Trocar roupa de cama','limpeza','weekly'],['Limpar banheiro','limpeza','weekly'],['Aspirar e passar pano','limpeza','weekly'],['Trocar toalhas','limpeza','weekly'],['Tirar o lixo reciclável','limpeza','weekly'],['Limpar a geladeira','limpeza','monthly'],['Trocar areia da Olívia','pet','weekly'],['Comprar ração da Olívia','pet','monthly'],['Regar as plantas','casa','weekly'],['Pagar as contas do mês','contas','monthly'],['Organizar o guarda-roupa','casa','monthly']];
 const SHOP_SEED=[["Hortifruti",[["Alface","1 un",3.99],["Tomate","3 un",10.8],["Tomate cereja","300 g",14.99],["Cebola branca","400 g",5.2],["Cebola roxa","500 g",7.5],["Alho","2 cabeças",3.92],["Batata","800 g",8],["Cenoura","2 un",2.8],["Brócolis","1 un",5.99],["Abobrinha","1 un",1.79],["Limão","4 un",5.6],["Coentro","1 maço",3.99],["Cebolinha","1 maço",3.99],["Salsinha","1 maço",3.99],["Manjericão","1 maço",3.99]]],["Carnes e frios",[["Costelinha suína","500 g",15.95],["Linguiça de churrasco","500 g",10.95],["Calabresa grossa","600 g",11.99],["Calabresa fina","300 g",5.99],["Bacon","300 g",11.37]]],["Laticínios e refrigerados",[["Queijo muçarela","200 g",10.58],["Queijo parmesão","50 g ralado",6.39],["Requeijão","200 g",5.99],["Cream cheese","150 g",9.39],["Manteiga","200 g",9.99],["Massa de pastel","400 g",9.99]]],["Congelados",[["Batata frita congelada","400 g",9.79]]],["Mercearia",[["Arroz","2 kg",9.98],["Macarrão padre-nosso","500 g",4.59],["Macarrão gravatinha","500 g",4.49],["Macarrão parafuso","400 g",3.79],["Molho de tomate","3 sachês",5.07],["Milho verde","4 latas",11.96],["Creme de leite","4 caixinhas",13.96],["Leite condensado","1 un",6.99],["Farinha de trigo","1 kg",3.59],["Óleo de soja","900 ml",7.89],["Azeite","500 ml",27.98],["Maionese Heinz","390 g",17.99],["Ketchup Heinz","397 g",13.99],["Shoyu","150 ml",6.79],["Miojo galinha caipira","4 pacotes",11.16]]],["Temperos",[["Ajinomoto","100 g",5],["Páprica defumada","20 g",4.99],["Páprica picante","20 g",3.69],["Lemon pepper","30 g",5.29],["Orégano","10 g",4.59],["Chimichurri","20 g",4.49]]],["Lanches e café da manhã",[["Pão de forma","400 g",8.39],["Nescau","200 g",10.39],["Biscoito de maisena","175 g",3.79],["Mistura para cookies","350 g",8.39],["Batata palha","4 pacotes",25.56],["Chá Mate Leão pêssego","1,5 L",7]]],["Limpeza",[["Água sanitária","1 L",3.99],["Desinfetante","2 L",7.99],["Detergente","2 un",6.18],["Saco de lixo","30 L, 40 un",9.9]]],["Higiene e papel",[["Papel higiênico","4 rolos",7.39],["Papel toalha","2 rolos",4.99]]],["Olívia",[["Ração","850 g",21.9],["Patê","2 sachês",5.78]]]];
-const SHOP_EXTRA=[['Hortifruti','Banana'],['Hortifruti','Maçã'],['Laticínios e refrigerados','Leite'],['Laticínios e refrigerados','Ovos'],['Laticínios e refrigerados','Iogurte'],['Mercearia','Feijão'],['Mercearia','Açúcar'],['Mercearia','Café'],['Mercearia','Sal'],['Limpeza','Sabão em pó'],['Limpeza','Amaciante'],['Limpeza','Esponja'],['Higiene e papel','Shampoo'],['Higiene e papel','Condicionador'],['Higiene e papel','Sabonete'],['Higiene e papel','Pasta de dente'],['Higiene e papel','Desodorante'],['Olívia','Areia da Olívia']];
+const SHOP_EXTRA=[['Limpeza','Sabão em pó'],['Limpeza','Amaciante'],['Limpeza','Esponja'],['Higiene e papel','Shampoo'],['Higiene e papel','Condicionador'],['Higiene e papel','Sabonete'],['Higiene e papel','Pasta de dente'],['Higiene e papel','Desodorante'],['Olívia','Areia da Olívia']];
 function CASA(){const l=L();if(!l.casa||typeof l.casa!=='object')l.casa={};if(!Array.isArray(l.casa.tasks))l.casa.tasks=[];
   if(!l.shop||typeof l.shop!=='object'){l.shop={cats:[],items:[],hist:{},hide:false};SHOP_SEED.forEach(([c,its])=>{const id=uid();l.shop.cats.push({id,name:c});its.forEach(([n,q,p])=>l.shop.items.push({id:uid(),cat:id,name:n,qty:q,price:p,on:false}));});}
   if(!l.casa.priosMigrated){const p=(l.prios||{})[lt()]||[];p.forEach(x=>{if(x&&x.t)l.casa.tasks.push({id:uid(),title:x.t,area:'pessoal',date:lt(),repeat:'',done:!!x.done});});l.casa.priosMigrated=true;}
@@ -8863,6 +8863,33 @@ function lifeGroupHeader(){const head=document.querySelector('#view-life>.new-pa
 /* sem revisão da semana nas sugestões */
 reviewDue=function(){return false;};
 CASA();renderSnav();if(state.ui.view==='life'){if(['hobbies','review'].includes(L().tab))L().tab='inicio';renderLife();}
+</script>
+<style id="shop-head2">
+.sh2{padding:18px 22px!important;margin:0!important}
+.sh2-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.sh2-money{flex:1;min-width:240px}
+.sh2-money .big{font-size:26px;font-weight:700;letter-spacing:-.8px;line-height:1;font-variant-numeric:tabular-nums}
+.sh2-money .big small{font-size:14px;font-weight:500;color:var(--ink-3);letter-spacing:0;margin-left:6px}
+.sh2-money .bar{margin:10px 0 6px;max-width:520px}
+.sh2-money .meta{font-size:12.5px;color:var(--ink-3)}
+.sh2-acts{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.sh2-acts .lnk{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--ink-3);padding:8px 10px;border-radius:10px;cursor:pointer}
+.sh2-acts .lnk:hover,.sh2-acts .lnk.on{background:var(--ui-tint);color:var(--ui-accent)}
+.sh2-add{display:flex;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.sh2-add .life-input{flex:1}
+.sh2-sug{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.sh2-sug::-webkit-scrollbar{display:none}
+.sh2-sug .chip{flex:none;white-space:nowrap}
+</style>
+<script>
+(function(){const o=shopHTML;shopHTML=function(){const h=o.apply(this,arguments),s=shop(),items=s.items,total=items.reduce((a,i)=>a+(Number(i.price)||0),0),cart=items.filter(i=>i.on).reduce((a,i)=>a+(Number(i.price)||0),0),done=items.filter(i=>i.on).length,pct=items.length?done/items.length*100:0;
+  const chips=(h.match(/<button type="button" class="chip"[^>]*>[^<]*<\/button>/g)||[]).join('');
+  const head=`<section class="liquid-panel sh2"><div class="sh2-top"><div class="sh2-money"><div class="big">${brl(cart)}<small>de ${brl(total)} no carrinho</small></div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${done} de ${items.length} itens · falta ${brl(total-cart)}</div></div>
+   <div class="sh2-acts"><button class="lnk ${s.hide?'on':''}" onclick="shop().hide=!shop().hide;casaSave()">${s.hide?'Mostrar marcados':'Ocultar marcados'}</button><button class="lnk" onclick="shopUncheck()">Desmarcar tudo</button><button class="lnk" onclick="shopCatAdd()">＋ Categoria</button><button class="life-btn" onclick="shopFinish()">Terminei as compras</button></div></div>
+   <div class="sh2-add"><input class="life-input" id="shop-acabou" placeholder="Acabou alguma coisa? Anote aqui (Enter)" onkeydown="if(event.key==='Enter'){shopAdd(this.value);}"><button class="life-btn" onclick="shopAdd(document.getElementById('shop-acabou').value)">Anotar</button></div>
+   ${chips?`<div class="sh2-sug">${chips}</div>`:''}</section>`;
+  return h.replace(/^\s*<section class="liquid-panel"[\s\S]*?<\/section>/,head);};})();
+if(state.ui.view==='life'&&L().tab==='compras')renderLife();
 </script>
 </body>
 </html>
