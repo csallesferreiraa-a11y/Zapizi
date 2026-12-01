@@ -8897,5 +8897,17 @@ function onlyWork(fn){return function(){const all=state.demands;state.demands=(a
 renderHomeToday=onlyWork(renderHomeToday);renderOverdueModal=onlyWork(renderOverdueModal);rescheduleOverdue=onlyWork(rescheduleOverdue);renderDashboard=onlyWork(renderDashboard);
 try{renderHomeToday();renderDashboard();}catch(e){console.warn(e);}
 </script>
+<style id="shop-balance">
+.shop-cats.bal{columns:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin-top:16px}
+.shop-cats.bal .shop-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.shop-cats.bal .shop-cat{margin:0!important}
+
+@media(max-width:900px){.shop-cats.bal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+/* compras: categorias em duas colunas equilibradas que terminam na mesma altura */
+(function(){const o=shopHTML;shopHTML=function(){const h=o.apply(this,arguments);const m=h.match(/<div class="shop-cats([^"]*)">([\s\S]*)<\/div>\s*$/);if(!m)return h;const cards=m[2].split(/(?=<section class="liquid-panel shop-cat">)/).filter(x=>x.trim());const w=c=>(c.match(/class="si /g)||[]).length+3;const ws=cards.map(w),n=cards.length,all=ws.reduce((a,b)=>a+b,0);let best=0,bd=1e9;if(n<=16){for(let m=0;m<(1<<n);m++){let a=0;for(let i=0;i<n;i++)if(m>>i&1)a+=ws[i];const d=Math.abs(all-2*a);if(d<bd){bd=d;best=m;}}}const cols=[[],[]];cards.forEach((c,i)=>cols[(best>>i&1)?0:1].push(c));if(!cols[0].length||cols[0][0]!==cards[0]){cols.reverse();}return h.slice(0,m.index)+`<div class="shop-cats bal${m[1]}">${cols.map(c=>`<div class="shop-col">${c.join('')}</div>`).join('')}</div>`;};})();
+if(state.ui.view==='life'&&L().tab==='compras')renderLife();
+</script>
 </body>
 </html>
