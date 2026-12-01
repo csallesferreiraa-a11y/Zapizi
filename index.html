@@ -8987,14 +8987,15 @@ function renderMbar(){let bar=document.getElementById('mbar');if(!bar){bar=docum
 renderMbar();
 </script>
 <style id="agenda-sides">
-/* agenda: cada lado com a cor da legenda, em todas as visões */
-html body #view-agenda .month-item-preview.side-life{border-left:3px solid #82a585!important;background:#e3efe0!important;color:#3f5f43!important}
-html body #view-agenda .month-item-preview.side-work{border-left:3px solid var(--ui-accent)!important}
-html body #view-agenda .day-side-card.side-life{border-left:3px solid #82a585!important;background:#f1f6ef!important}
-html body #view-agenda .day-side-card.side-work{border-left:3px solid var(--ui-accent)!important}
-html body #view-agenda .tp-item.side-life{border-left:3px solid #82a585;padding-left:9px;background:linear-gradient(90deg,#eef4ec,transparent 70%);border-radius:10px}
-html body #view-agenda .tp-item.side-work{border-left:3px solid var(--ui-accent);padding-left:9px;border-radius:10px}
-html body #view-agenda .agenda-side-legend i{background:var(--ui-accent)!important}
+/* agenda: cor sutil por lado, só uma bolinha antes do horário */
+html body #view-agenda .tp-item.side-life,html body #view-agenda .tp-item.side-work{border-left:0!important;background:none!important;padding-left:0!important}
+html body #view-agenda .tp-item .tp-time::before,html body #view-agenda .tp-item .tp-meta::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--ui-accent);opacity:.75}
+html body #view-agenda .tp-item.side-life .tp-time::before,html body #view-agenda .tp-item.side-life .tp-meta::before{background:#82a585;opacity:1}
+html body #view-agenda .tp-item.done .tp-time::before,html body #view-agenda .tp-item.done .tp-meta::before{opacity:.35}
+html body #view-agenda .month-item-preview.side-life{background:#eef4ec!important;color:#4f6e52!important}
+html body #view-agenda .day-side-card.side-life{background:#f3f7f1!important}
+html body .agenda-event.side-life{background:#f0f5ee!important;border-color:#dfe9dc!important;border-left:2px solid #a9c2aa!important}
+html body #view-agenda .agenda-side-legend i{background:var(--ui-accent)!important;border-radius:50%!important;width:8px!important;height:8px!important}
 html body #view-agenda .agenda-side-legend i.l{background:#82a585!important}
 </style>
 <script>
