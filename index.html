@@ -7771,7 +7771,7 @@ function lifeHeroHTML(){const c=ch(),st=c&&chStats(),mon=startOfWeek(new Date())
   <div class="lh-week"><h3>${new Date().toLocaleDateString('pt-BR',{month:'long'}).replace(/^./,m=>m.toUpperCase())} ${String(new Date().getDate()).padStart(2,'0')}</h3><div class="lh-days">${days}</div><small class="life-hint" style="margin:0">A barrinha embaixo de cada dia mostra quanto do desafio você cumpriu.</small></div></section>`;}
 function lifeStartHTML(){
   const l=L(),t=lt(),c=ch(),cc=ci(t),its=c&&chInRange(t)?chItems():[];
-  const col=w=>{const list=its.filter(x=>(x.when||'dia')===w),done=list.filter(x=>itemDone(x,t)).length;return `<section class="liquid-panel s4"><span class="life-deco">${CH_WHEN[w][1]}</span><div class="panel-heading"><h3>${CH_WHEN[w][0]}</h3><span>${list.length?done+'/'+list.length:''}</span></div>${list.length?`<div class="ck-list">${list.map(x=>itemRowHTML(x,t)).join('')}</div>`:`<p class="life-hint" style="margin:0">${c?'Nada aqui.':'Monte seu desafio para ver suas rotinas.'}</p>`}<button class="ck-add" onclick="openChallengeSetup()">＋ ajustar</button></section>`;};
+  const col=w=>{const list=its.filter(x=>(x.when||'dia')===w),done=list.filter(x=>itemDone(x,t)).length;return `<section class="liquid-panel s4"><span class="life-deco">${CH_WHEN[w][1]}</span><div class="panel-heading"><h3>${CH_WHEN[w][0]}</h3><span>${list.length?done+'/'+list.length:''}</span></div>${list.length?`<div class="ck-list">${list.map(x=>itemRowHTML(x,t)).join('')}</div>`:`<p class="life-hint" style="margin:0">${c?'Nada aqui.':'Monte seu desafio para ver suas rotinas.'}</p>`}<button class="ck-add" onclick="openChallengeSetup()">Ajustar metas</button></section>`;};
   const pr=prios(t);
   const prioCard=`<section class="liquid-panel s4"><span class="life-deco">⭐</span><div class="panel-heading"><h3>Prioridades pessoais</h3><span>hoje</span></div><div class="prio-list">${pr.map((p,i)=>`<div class="prio ${p.done?'done':''}"><input type="checkbox" ${p.done?'checked':''} ${p.t?'':'disabled'} onchange="setPrio(${i},'done',this.checked)"><input class="life-input" value="${esc(p.t)}" placeholder="${['A coisa mais importante pra você hoje','Algo que te faz bem','Um cuidado com você'][i]}" onchange="setPrio(${i},'t',this.value.trim());renderLife()"></div>`).join('')}</div></section>`;
   const wat=water(t);
@@ -7788,8 +7788,8 @@ function lifeStartHTML(){
     <div><span>Treinos</span><strong>${wk.length}/${l.workoutTarget}</strong></div>
     <div><span>Peso</span><strong>${st?lfmt(st.last.kg)+' kg':'—'}</strong>${st&&st.week!=null?`<small class="${st.week<=0?'delta-good':'delta-bad'}">${st.week>0?'+':''}${lfmt(st.week)} kg</small>`:''}</div>
     <div><span>Água hoje</span><strong>${wat}/${l.waterTarget}</strong></div></div>
-    ${!ww&&new Date().getDay()===Number(l.profile.weighDay)?`<div class="life-note">⚖️ Hoje é dia de pesar. <button class="hl-cta" onclick="openLifeTab('saude')">Registrar →</button></div>`:''}</section>`;
-  return lifeHeroHTML()+`<div class="life-grid">${col('manha')}${col('dia')}${col('noite')}${prioCard}${waterCard}${feel}${agCard}${weekCard}</div>`;
+    ${!ww&&new Date().getDay()===Number(l.profile.weighDay)?`<div class="life-note">Hoje é dia de pesar. <button class="hl-cta" onclick="openLifeTab('saude')">Registrar →</button></div>`:''}</section>`;
+  return lifeHeroHTML()+`<div class="life-grid"></div><div class="life-bento"><div class="lb-stack">${col('manha')}${col('noite')}</div>${col('dia')}<div class="lb-stack">${prioCard}${waterCard}</div>${feel}${agCard}${weekCard}</div>`;
 }
 function lifeChallengeHTML(){
   const c=ch();if(!c)return `<div class="liquid-panel life-empty"><span class="e">🌱</span><h3 style="margin-bottom:6px;color:var(--ink)">Seu desafio até 24 de dezembro</h3><p style="max-width:48ch;margin:0 auto 16px">Escolha metas reais de corpo, pele, cabelo, alimentação, mente e rotina. Todo dia você marca o que fez e vê o progresso crescer.</p><button class="life-btn" onclick="openChallengeSetup()">Montar meu desafio</button></div>`;
@@ -8424,7 +8424,7 @@ function liteOn(){const c=ci(lt());if(AUTO().lite[lt()]==='off')return false;ret
 function itemRate(it){const c=ch();let n=0,d=0;for(let i=1;i<=14;i++){const iso=isoOffset(-i);if(iso<c.start)break;d++;if(itemDone(it,iso))n++;}return d?n/d:0;}
 (function(){const o=lifeStartHTML;lifeStartHTML=function(){let h=o.apply(this,arguments);if(L().tab!=='inicio')return h;
   const parts=[];
-  if(liteOn()){parts.push(`<div class="lite-banner"><span>🌙 <b>Modo leve:</b> sua energia está baixa hoje. Mostrei só o essencial, o resto fica em “se der”.</span><button class="life-btn soft" onclick="AUTO().lite[lt()]='off';lifeSave()">Voltar ao normal</button></div>`);}
+  if(liteOn()){parts.push(`<div class="lite-banner"><span><b>Modo leve:</b> sua energia está baixa hoje. Mostrei só o essencial, o resto fica em “se der”.</span><button class="life-btn soft" onclick="AUTO().lite[lt()]='off';lifeSave()">Voltar ao normal</button></div>`);}
   const sg=suggestionsHTML();
   h=h.replace('<div class="life-grid">',`${parts.join('')}<div class="life-grid">${sg?`<section class="liquid-panel s12"><span class="life-deco">💡</span><div class="panel-heading"><h3>Pra você agora</h3><span>sugestões automáticas</span></div><div class="sugg">${sg}</div></section>`:''}`);
   return h;};})();
@@ -8609,6 +8609,41 @@ function homeColumns(){const view=document.getElementById('view-time');if(!view)
 /* Hoje vazio mostra os próximos compromissos de trabalho, em vez de espaço em branco */
 (function(){const o=renderHomeToday;renderHomeToday=function(){const r=o.apply(this,arguments);try{const body=document.getElementById('home-today-body');if(body&&/Nada marcado para hoje/.test(body.textContent)&&!body.querySelector('.home-next')){const t=lt(),end=isoOffset(7);const next=allAgendaItems().filter(x=>x.date>t&&x.date<=end&&x.side!=='life'&&!x.done).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1).slice(0,4);if(next.length){const d=document.createElement('div');d.className='home-next';d.innerHTML='<h4>Próximos dias</h4>'+next.map(x=>`<button type="button" onclick="openAgenda('day','${x.date}')"><small>${ldate(x.date,{weekday:'short'})} ${esc(x.time||'')}</small><span>${esc(x.title)}</span></button>`).join('');body.appendChild(d);}}}catch(e){console.warn(e);}return r;};})();
 homeColumns();try{renderHomeToday();}catch(_){}
+</script>
+<style id="life-clean">
+/* Vida mais limpa: sem emojis decorativos, faixas encaixadas */
+#view-life .life-deco{display:none!important}
+#view-life .ck-emo{display:none!important}
+#view-life .sg{grid-template-columns:1fr!important;border-left:3px solid var(--ui-accent);border-radius:12px 16px 16px 12px!important}
+#view-life .sg .ic{display:none!important}
+#view-life .sg .acts{grid-column:1!important}
+#view-life .drops{gap:5px!important;margin:10px 0 16px!important}
+#view-life .drop{font-size:0!important;width:22px;height:30px;border-radius:7px 7px 10px 10px!important;background:var(--ui-tint)!important;filter:none!important;opacity:1!important;transform:none!important}
+#view-life .drop.on{background:var(--ui-accent)!important}
+#view-life .life-grid{gap:16px!important}
+#view-life .life-grid>.liquid-panel{padding:20px 22px!important}
+#view-life .life-grid>.liquid-panel .panel-heading{padding-right:0!important}
+#view-life .ck-list{max-height:330px;overflow-y:auto;scrollbar-width:thin}
+#view-life .ck{min-height:40px;padding:8px 2px}
+#view-life .mini-stats>div{padding:12px 14px}
+#view-life .lite-banner{border-left:3px solid var(--ui-accent)}
+#view-life .life-grid:empty{display:none}
+#view-life .life-grid:not(:empty){margin-bottom:16px}
+#view-life .life-bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+#view-life .life-bento>.liquid-panel,#view-life .lb-stack>.liquid-panel{padding:20px 22px!important;margin:0!important;grid-column:auto!important;position:relative}
+#view-life .lb-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+#view-life .lb-stack>.liquid-panel{flex:1 1 auto}
+#view-life .life-bento .panel-heading{padding-right:0!important}
+@media(max-width:1100px){#view-life .life-bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#view-life .life-bento{grid-template-columns:minmax(0,1fr)}}
+#view-life .life-bento>.liquid-panel,#view-life .lb-stack>.liquid-panel{display:flex;flex-direction:column}
+#view-life .life-bento .ck-add{margin-top:auto!important;align-self:flex-start;padding-top:12px}
+#view-life .life-bento .ck-list{flex:0 0 auto}
+</style>
+<script>
+/* agenda pessoal: quando hoje tem pouco, mostra os próximos dias */
+(function(){const o=lifeStartHTML;lifeStartHTML=function(){let h=o.apply(this,arguments);try{const t=lt(),end=isoOffset(7),today=allAgendaItems().filter(x=>x.date===t&&x.side==='life').length;if(today<3){const next=allAgendaItems().filter(x=>x.side==='life'&&x.date>t&&x.date<=end&&!x.done).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1).slice(0,4-today);if(next.length){const block=`<div class="home-next"><h4>Próximos dias</h4>${next.map(x=>`<button type="button" onclick="openAgenda('day','${x.date}')"><small>${ldate(x.date,{weekday:'short'})} ${esc(x.time||'')}</small><span>${esc(x.title)}</span></button>`).join('')}</div>`;h=h.replace(/(<h3>Agenda pessoal de hoje<\/h3>[\s\S]*?)(<\/section>)/,`$1${block}$2`);}}}catch(e){console.warn(e);}return h;};})();
+if(state.ui.view==='life')renderLife();
 </script>
 </body>
 </html>
