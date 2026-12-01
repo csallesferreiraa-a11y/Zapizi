@@ -8989,9 +8989,9 @@ renderMbar();
 <style id="agenda-sides">
 /* agenda: cor sutil por lado, só uma bolinha antes do horário */
 html body #view-agenda .tp-item.side-life,html body #view-agenda .tp-item.side-work{border-left:0!important;background:none!important;padding-left:0!important}
-html body #view-agenda .tp-item .tp-time::before,html body #view-agenda .tp-item .tp-meta::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--ui-accent);opacity:.75}
-html body #view-agenda .tp-item.side-life .tp-time::before,html body #view-agenda .tp-item.side-life .tp-meta::before{background:#82a585;opacity:1}
-html body #view-agenda .tp-item.done .tp-time::before,html body #view-agenda .tp-item.done .tp-meta::before{opacity:.35}
+html body #view-agenda .tp-item .tp-meta::after{content:"Trabalho";display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:500;line-height:16px;letter-spacing:.2px;color:var(--ui-accent);background:color-mix(in srgb,var(--ui-accent) 10%,transparent);vertical-align:1px}
+html body #view-agenda .tp-item.side-life .tp-meta::after{content:"Vida";color:#5d7c60;background:#e9f1e7}
+html body #view-agenda .tp-item.done .tp-meta::after{opacity:.5}
 html body #view-agenda .month-item-preview.side-life{background:#eef4ec!important;color:#4f6e52!important}
 html body #view-agenda .day-side-card.side-life{background:#f3f7f1!important}
 html body .agenda-event.side-life{background:#f0f5ee!important;border-color:#dfe9dc!important;border-left:2px solid #a9c2aa!important}
