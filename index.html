@@ -8645,5 +8645,41 @@ homeColumns();try{renderHomeToday();}catch(_){}
 (function(){const o=lifeStartHTML;lifeStartHTML=function(){let h=o.apply(this,arguments);try{const t=lt(),end=isoOffset(7),today=allAgendaItems().filter(x=>x.date===t&&x.side==='life').length;if(today<3){const next=allAgendaItems().filter(x=>x.side==='life'&&x.date>t&&x.date<=end&&!x.done).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1).slice(0,4-today);if(next.length){const block=`<div class="home-next"><h4>Próximos dias</h4>${next.map(x=>`<button type="button" onclick="openAgenda('day','${x.date}')"><small>${ldate(x.date,{weekday:'short'})} ${esc(x.time||'')}</small><span>${esc(x.title)}</span></button>`).join('')}</div>`;h=h.replace(/(<h3>Agenda pessoal de hoje<\/h3>[\s\S]*?)(<\/section>)/,`$1${block}$2`);}}}catch(e){console.warn(e);}return h;};})();
 if(state.ui.view==='life')renderLife();
 </script>
+<style id="life-pages-clean">
+/* páginas da Vida: colunas encaixadas e menos enfeite */
+#view-life .life-bento.b2{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#view-life .life-bento.b2 + .life-grid{margin-top:16px}
+@media(max-width:1100px){#view-life .life-bento.b2{grid-template-columns:minmax(0,1fr)}}
+#view-life .cg{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:6px!important}
+#view-life .cg-cell{border-radius:10px!important}
+#view-life .cg-cell b{font-size:13px!important}#view-life .cg-cell small{font-size:8.5px!important}
+@media(max-width:900px){#view-life .cg{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+#view-life .ch-head .life-note{background:var(--ui-tint)}
+#view-life .stat-row .st strong span{font-size:inherit!important}
+#view-life .week-dots span b.on{font-size:0}
+.life-goals-cols{columns:2 420px;column-gap:16px}
+.life-goals-cols>.liquid-panel{break-inside:avoid;margin:0 0 16px!important;display:block;padding:20px 22px!important}
+#view-life .act{display:flex;flex-direction:column}
+#view-life .act .area{align-self:flex-start}
+#view-life .act .goal-foot{margin-top:auto!important;padding-top:12px}
+.acts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:stretch}
+.acts-grid>.life-empty{grid-column:1/-1!important}
+.acts-grid>.liquid-panel{grid-column:auto;padding:20px 22px!important;margin:0!important}
+#view-life .sec-t{font-size:17px!important}
+#view-life .en-stats strong{font-size:28px!important}
+</style>
+<script>
+/* separa as seções de uma página e monta em duas colunas encaixadas */
+function lifeStacks(html,left,right,rest){const m=html.match(/^([\s\S]*?<div class="life-grid">)([\s\S]*)(<\/div>\s*)$/);if(!m)return html;const parts=m[2].split(/(?=<section class="liquid-panel)/).filter(x=>x.trim());const pick=ix=>ix.map(i=>parts[i]||'').join('');return m[1].replace('<div class="life-grid">','')+`<div class="life-bento b2"><div class="lb-stack">${pick(left)}</div><div class="lb-stack">${pick(right)}</div></div>${rest&&rest.length?`<div class="life-grid">${pick(rest)}</div>`:''}`;}
+function deEmoji(h,list){list.forEach(([a,b])=>{h=h.split(a).join(b);});return h;}
+(function(){const o=lifeHealthHTML;lifeHealthHTML=function(){let h=o.apply(this,arguments);h=deEmoji(h,[['<span>😴 Sono médio','<span>Sono médio'],['<span>⚡ Energia média','<span>Energia média'],['class="insight">💡 ','class="insight">'],['>🗓️ Agendar fixos','>Agendar fixos'],['>💪</b>','>✓</b>']]);return lifeStacks(h,[0,2],[1,3]);};})();
+(function(){const o=enHTML;enHTML=function(){let h=o.apply(this,arguments);h=deEmoji(h,[['<strong>🔥 ','<strong>'],['<strong>⚡ ','<strong>'],['<strong>🧠 ','<strong>'],['>📋 Copiar','>Copiar']]);return lifeStacks(h,[0,2],[1,3],[4]);};})();
+(function(){const o=readingHTML;readingHTML=function(){return lifeStacks(o.apply(this,arguments),[0,2],[1,3]);};})();
+(function(){const o=lifeChallengeHTML;lifeChallengeHTML=function(){let h=o.apply(this,arguments);h=deEmoji(h,[['🔥</strong>','</strong>'],['🎁 No final:','No final:']]);h=h.replace(/<h4>\S+ /g,'<h4>').replace(/(<div class="cat-row"><span>)\S+ /g,'$1').replace(/<b>(\d+)%<\/b>/g,(m,n)=>`<b>${Math.min(100,+n)}%</b>`).replace(/width:(\d+)%/g,(m,n)=>`width:${Math.min(100,+n)}%`);return h;};})();
+(function(){const o=lifeGoalsHTML;lifeGoalsHTML=function(){let h=o.apply(this,arguments);h=deEmoji(h,[['Concluí 🎉','Concluí'],['👉 Próxima ação:','Próxima ação:']]);return h.replace('<div class="life-grid">','<div class="life-goals-cols">');};})();
+(function(){const o=actsHTML;actsHTML=function(){let h=o.apply(this,arguments);h=deEmoji(h,[['<h3 class="sec-t">📚 Estudos','<h3 class="sec-t">Estudos'],['<h3 class="sec-t">🎨 Hobbies','<h3 class="sec-t">Hobbies'],['Sem meta, só pelo prazer 💜','Sem meta, só pelo prazer'],['>👉 ','>']]);return h.split('<div class="life-grid">').join('<div class="acts-grid">');};})();
+LIFE_PAGES2.vision[2]=()=>vbHTML();LIFE_PAGES2.ingles[2]=()=>enHTML();LIFE_PAGES2.leitura[2]=()=>readingHTML();LIFE_PAGES2.hobbies[2]=()=>actsHTML();
+if(state.ui.view==='life')renderLife();
+</script>
 </body>
 </html>
