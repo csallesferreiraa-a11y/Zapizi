@@ -8891,5 +8891,11 @@ CASA();renderSnav();if(state.ui.view==='life'){if(['hobbies','review'].includes(
   return h.replace(/^\s*<section class="liquid-panel"[\s\S]*?<\/section>/,head);};})();
 if(state.ui.view==='life'&&L().tab==='compras')renderLife();
 </script>
+<script>
+/* Home de trabalho mostra só o que é de trabalho (a Agenda continua com tudo) */
+function onlyWork(fn){return function(){const all=state.demands;state.demands=(all||[]).filter(x=>itemSide(x)!=='life');try{return fn.apply(this,arguments);}finally{state.demands=all;}};}
+renderHomeToday=onlyWork(renderHomeToday);renderOverdueModal=onlyWork(renderOverdueModal);rescheduleOverdue=onlyWork(rescheduleOverdue);renderDashboard=onlyWork(renderDashboard);
+try{renderHomeToday();renderDashboard();}catch(e){console.warn(e);}
+</script>
 </body>
 </html>
