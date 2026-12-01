@@ -3971,6 +3971,7 @@ body[data-hero="image"] #view-time .home-hero::after{content:"";position:absolut
 @media(max-width:980px){#view-time .home-on{grid-row:auto!important}}
 body.booting .main{opacity:0;transition:opacity .15s}
 </style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7c68a0"><link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body class="booting">
 <div class="app">
@@ -8681,5 +8682,40 @@ function deEmoji(h,list){list.forEach(([a,b])=>{h=h.split(a).join(b);});return h
 LIFE_PAGES2.vision[2]=()=>vbHTML();LIFE_PAGES2.ingles[2]=()=>enHTML();LIFE_PAGES2.leitura[2]=()=>readingHTML();LIFE_PAGES2.hobbies[2]=()=>actsHTML();
 if(state.ui.view==='life')renderLife();
 </script>
+<script>
+/* ===================== NOTIFICAÇÕES ===================== */
+const VAPID_PUBLIC='BPHUd9girlAP01-ozZGm-wr0vGdk9Osz5_fDZmP90rHa377Tid_Wn1f9iibRyG_9Kuj8L9wPTHvkEiDHHEhxMh4';
+const NOTIFY_DEF=[['manha','Bom dia e rotina da manhã','08:00'],['peso','Dia de pesar','07:30'],['ingles','Inglês do dia (se ainda não fez)','20:00'],['noite','Rotina da noite (se faltar algo)','21:30'],['revisao','Revisão da semana (domingo)','19:00'],['sumiu','Se eu não abrir o site no dia','18:00']];
+function NCFG(){if(!state.notify||typeof state.notify!=='object')state.notify={};NOTIFY_DEF.forEach(([k,,t])=>{if(!state.notify[k])state.notify[k]={on:true,time:t};});if(!state.notify.agenda)state.notify.agenda={on:true,lead:10};return state.notify;}
+let swReg=null;
+if('serviceWorker' in navigator&&!IS_SAFE_PREVIEW){navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;renderNotifySettings();}).catch(e=>console.warn('sw',e));navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='open')openFromHash(new URL(e.data.url).hash);});}
+function openFromHash(h){const m=/^#vida-(\w+)/.exec(h||'');if(m)goView('life',m[1]);}
+openFromHash(location.hash);
+/* marca que o site foi aberto hoje (pro aviso "você não abriu hoje") */
+(function(){const t=isoOffset(0);if(state.lastSeen!==t){state.lastSeen=t;save();}document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&state.lastSeen!==isoOffset(0)){state.lastSeen=isoOffset(0);save();}});})();
+function b64ToBytes(b){const p='='.repeat((4-b.length%4)%4),s=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0));}
+async function notifyStatus(){if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return'unsupported';if(Notification.permission==='denied')return'denied';const reg=swReg||await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();return sub?'on':'off';}
+async function notifyEnable(){try{if(!sb||!cloudStarted){toast('Entre na sua conta primeiro');return;}const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Permissão negada. Libere as notificações nas configurações do navegador.');renderNotifySettings();return;}const reg=swReg||await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToBytes(VAPID_PUBLIC)});const j=sub.toJSON();const {error}=await sb.from('push_subs').upsert({endpoint:j.endpoint,sub:j,device:(navigator.userAgentData?.platform||navigator.platform||'')+' · '+(/Mobile|Android/i.test(navigator.userAgent)?'celular/tablet':'computador')},{onConflict:'endpoint'});if(error)throw error;NCFG();save();toast('🔔 Notificações ativadas neste aparelho');}catch(e){console.warn(e);toast('Não consegui ativar: '+(e.message||e));}renderNotifySettings();}
+async function notifyDisable(){try{const reg=swReg||await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub){await sb?.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe();}toast('Notificações desligadas neste aparelho');}catch(e){toast('Não consegui desligar: '+(e.message||e));}renderNotifySettings();}
+async function notifyTest(){try{const {data:{session}}=await sb.auth.getSession();const r=await fetch(SUPABASE_URL+'/functions/v1/notificacoes',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({test:true})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('erro '+r.status));toast(j.sent?`Teste enviado pra ${j.sent} aparelho(s)`:'Nenhum aparelho inscrito ainda');}catch(e){toast('O teste falhou: '+(e.message||e)+'. Confira se a função foi criada no Supabase.');}}
+function setNotify(k,f,v){NCFG()[k][f]=v;save();}
+async function renderNotifySettings(){const sec=document.getElementById('notify-settings');if(!sec)return;const st=await notifyStatus(),n=NCFG();
+  const status={on:'<b style="color:#5c8a63">Ativas neste aparelho</b>',off:'Desligadas neste aparelho',denied:'<b style="color:#b1707e">Bloqueadas pelo navegador</b>. Libere nas configurações do site (cadeado ao lado do endereço).',unsupported:'Este navegador não suporta notificações. No iPhone, adicione o site à tela de início primeiro.'}[st];
+  sec.innerHTML=`<h3>Notificações</h3><p>Avisos no celular, tablet e computador, mesmo com o site fechado. Ative em cada aparelho.</p>
+  <div class="pref-row" style="flex-wrap:wrap;gap:8px;align-items:center"><span style="flex:1;min-width:200px">${status}</span>${st==='on'?`<button type="button" class="settings-action" onclick="notifyTest()">Enviar teste</button><button type="button" class="settings-action" onclick="notifyDisable()">Desligar aqui</button>`:st==='off'?`<button type="button" class="settings-action" onclick="notifyEnable()">Ativar neste aparelho</button>`:''}</div>
+  <div class="nt-list">${NOTIFY_DEF.map(([k,l])=>`<label class="nt-row"><input type="checkbox" ${n[k].on!==false?'checked':''} onchange="setNotify('${k}','on',this.checked)"><span>${l}</span><input type="time" value="${n[k].time}" onchange="setNotify('${k}','time',this.value)"></label>`).join('')}
+  <label class="nt-row"><input type="checkbox" ${n.agenda.on!==false?'checked':''} onchange="setNotify('agenda','on',this.checked)"><span>Compromissos da agenda (trabalho e vida)</span><select onchange="setNotify('agenda','lead',Number(this.value))">${[0,5,10,15,30,60].map(m=>`<option value="${m}" ${Number(n.agenda.lead)===m?'selected':''}>${m?m+' min antes':'na hora'}</option>`).join('')}</select></label></div>
+  <p style="margin-top:10px;font-size:12.5px;opacity:.75">Os avisos saem a cada 15 minutos, então podem chegar até 15 min depois do horário escolhido.</p>`;}
+(function(){const view=document.getElementById('view-settings'),ref=document.getElementById('life-settings')||view?.querySelector('.settings-section');if(!view||!ref)return;const sec=document.createElement('section');sec.className='settings-section';sec.id='notify-settings';ref.insertAdjacentElement('beforebegin',sec);NCFG();renderNotifySettings();})();
+(function(){const o=openSettings;openSettings=function(){const r=o.apply(this,arguments);renderNotifySettings();return r;};})();
+try{if(window.__apSide){/* a seção de notificações vale pros dois lados */}}catch(_){}
+</script>
+<style>
+#view-settings #notify-settings.ap-hide{display:block!important}
+.nt-list{display:flex;flex-direction:column;margin-top:10px}
+.nt-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.nt-row span{flex:1}.nt-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--ui-accent)}
+.nt-row input[type=time],.nt-row select{border:1px solid var(--line-strong,rgba(0,0,0,.1));border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;background:var(--ui-panel,#fff)}
+</style>
 </body>
 </html>
