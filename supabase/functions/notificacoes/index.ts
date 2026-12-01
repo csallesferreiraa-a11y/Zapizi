@@ -1,11 +1,19 @@
 // Rotina Carol · Edge Function "notificacoes"
 // Roda a cada 15 minutos (pg_cron) e manda os lembretes pro celular/computador.
-// Segredos necessários (Edge Functions > Secrets): VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, CRON_SECRET
+// As chaves ficam no cofre (Vault) do Supabase e são lidas pela função public.rotina_push_config().
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-webpush.setVapidDetails("mailto:avisos@rotina.app", Deno.env.get("VAPID_PUBLIC_KEY")!, Deno.env.get("VAPID_PRIVATE_KEY")!);
+let CFG: { pub: string; priv: string; cron: string } | null = null;
+async function config() {
+  if (CFG) return CFG;
+  const { data, error } = await db.rpc("rotina_push_config");
+  if (error || !data?.pub) throw new Error("config: " + (error?.message || "vazia"));
+  CFG = data;
+  webpush.setVapidDetails("mailto:avisos@rotina.app", data.pub, data.priv);
+  return CFG!;
+}
 
 const TZ = "America/Sao_Paulo";
 const WINDOW = 15; // minutos entre execuções
@@ -93,6 +101,7 @@ async function sendTo(owner: string, msg: Omit<Msg, "key">) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  const cfg = await config();
   let body: any = {};
   try { body = await req.json(); } catch (_) { /* sem corpo */ }
 
@@ -106,7 +115,7 @@ Deno.serve(async (req) => {
   }
 
   // execução agendada
-  if (req.headers.get("x-cron-secret") !== Deno.env.get("CRON_SECRET")) return json({ error: "forbidden" }, 403);
+  if (req.headers.get("x-cron-secret") !== cfg.cron) return json({ error: "forbidden" }, 403);
   const now = nowLocal();
   const { data: subs } = await db.from("push_subs").select("owner");
   const owners = [...new Set((subs || []).map((s: any) => s.owner))];

@@ -1,7 +1,8 @@
 -- ============================================================
 -- Rotina Carol · Passo 2: notificações com o site fechado
 -- Rode no Supabase: SQL Editor > New query > cole tudo > Run
--- ANTES: troque COLE-O-CRON-SECRET-AQUI pelo mesmo valor do segredo CRON_SECRET.
+-- Já aplicado no projeto em 01/12/2026. As chaves (VAPID e segredo do agendamento)
+-- ficam no Vault do Supabase e são lidas pela função public.rotina_push_config().
 -- ============================================================
 
 -- 1) Aparelhos inscritos pra receber notificação (um por navegador)
