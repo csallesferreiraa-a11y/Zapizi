@@ -7781,7 +7781,7 @@ function lifeStartHTML(){
     <label class="life-label">Dormi</label><div class="life-chips">${[5,6,7,8,9].map(h=>`<button type="button" class="life-chip ${cc.sleep===h?'on':''}" onclick="setCI('sleep',${h})">${h===5?'≤5':h===9?'9+':h}h</button>`).join('')}</div>
     <label class="life-label">Uma coisa boa de hoje</label><input class="life-input" placeholder="Pode ser pequena" value="${esc(cc.win||'')}" onchange="setCI('win',this.value.trim(),false)"></section>`;
   const agenda=allAgendaItems().filter(x=>x.date===t&&x.side==='life').sort((a,b)=>(a.time||'')<(b.time||'')?-1:1);
-  const agCard=`<section class="liquid-panel"><span class="life-deco">🗓️</span><div class="panel-heading"><h3>Agenda pessoal de hoje</h3><button type="button" onclick="openQuickAdd()">＋ Compromisso</button></div>${agenda.length?`<div class="life-list">${agenda.map(x=>`<div class="life-li"><span><b>${esc(x.time||'')}</b> ${esc(x.title)}</span><button class="life-btn ghost" onclick="openAgendaItemEditor('${x.id}','${x.source||'demand'}')">abrir</button></div>`).join('')}</div>`:`<p class="life-hint" style="margin:0">Nada pessoal marcado. Que tal reservar um horário só seu?</p>`}</section>`;
+  const agCard=`<section class="liquid-panel"><span class="life-deco">🗓️</span><div class="panel-heading"><h3>Agenda pessoal de hoje</h3><button type="button" onclick="openQuickAdd(lt())">＋ Compromisso</button></div>${agenda.length?`<div class="life-list">${agenda.map(x=>`<div class="life-li"><span><b>${esc(x.time||'')}</b> ${esc(x.title)}</span><button class="life-btn ghost" onclick="openAgendaItemEditor('${x.id}','${x.source||'demand'}')">abrir</button></div>`).join('')}</div>`:`<p class="life-hint" style="margin:0">Nada pessoal marcado. Que tal reservar um horário só seu?</p>`}</section>`;
   const wk=weekWorkouts(),st=weightStats(),ww=weighedThisWeek(),[wa]=weekRange(t);let wd=0;for(let i=0;i<7;i++){const d=dateISO(dateAdd(parseISODate(wa),i));if(d<=t&&c&&chInRange(d))wd+=dayScore(d).pct;}const elapsedW=Math.min(7,daysBetween(wa,t)+1);
   const weekCard=`<section class="liquid-panel"><span class="life-deco">📊</span><div class="panel-heading"><h3>Sua semana</h3></div><div class="mini-stats">
     <div><span>Desafio</span><strong>${c?Math.round(wd/elapsedW)+'%':'—'}</strong></div>
@@ -8529,5 +8529,11 @@ html body #view-life .life-hero{display:grid!important;grid-template-columns:min
 html body #view-life .life-hero .mini-day.today strong{background:#1e1b25!important;color:#fff!important;box-shadow:none!important}
 @media(max-width:1100px){html body #view-life .life-hero{grid-template-columns:1fr!important}}
 </style>
+<script>
+/* compromissos pessoais criados sem data (antes da correção) voltam a aparecer, no dia de hoje */
+(function(){let n=0;(state.demands||[]).forEach(d=>{if(!d.done&&!d.date&&d.side==='life'&&d.kind!=='content'){d.date=lt();n++;}});if(n){save();try{renderV3();}catch(_){}if(state.ui.view==='life')renderLife();setTimeout(()=>toast(`${n} compromisso(s) pessoal(is) recuperado(s) pra hoje`),800);}})();
+/* na Vida, um compromisso novo sem data cai no dia escolhido ou em hoje */
+(function(){const f=document.getElementById('quick-form');f?.addEventListener('submit',()=>{if(curMode()!=='life')return;const d=document.getElementById('quick-date'),t=document.getElementById('quick-type').value;if(!d.value&&(t==='task'||t==='routine'))d.value=lt();},true);})();
+</script>
 </body>
 </html>
