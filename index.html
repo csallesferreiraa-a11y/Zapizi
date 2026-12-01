@@ -8717,5 +8717,152 @@ try{if(window.__apSide){/* a seção de notificações vale pros dois lados */}}
 .nt-row span{flex:1}.nt-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--ui-accent)}
 .nt-row input[type=time],.nt-row select{border:1px solid var(--line-strong,rgba(0,0,0,.1));border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;background:var(--ui-panel,#fff)}
 </style>
+<style id="casa-styles">
+/* abas dentro das seções da Vida */
+#life-gtabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--ui-tint);border-radius:999px;padding:4px;width:max-content;max-width:100%;margin-top:14px}
+#life-gtabs button{border:0;background:transparent;border-radius:999px;padding:9px 16px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink-3);cursor:pointer;min-height:38px}
+#life-gtabs button.on{background:var(--ui-panel,#fff);color:var(--ink);box-shadow:0 2px 8px color-mix(in srgb,var(--ui-accent) 18%,transparent)}
+#life-gtabs[hidden]{display:none}
+/* casa: tarefas */
+.cs-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1000px){.cs-grid{grid-template-columns:minmax(0,1fr)}}
+.cs-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cs-col>.liquid-panel{padding:20px 22px!important;margin:0!important}
+.tk{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid var(--line);min-height:48px}
+.tk:first-of-type{border-top:0}
+.tk input[type=checkbox]{appearance:none;flex:none;width:22px;height:22px;margin:0;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--ui-accent) 45%,transparent);background:var(--ui-panel,#fff);display:grid;place-items:center;cursor:pointer}
+.tk input[type=checkbox]:checked{background:var(--ui-accent);border-color:var(--ui-accent)}
+.tk input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translate(0,-1px) rotate(45deg)}
+.tk .tt{flex:1;min-width:0;font-size:14.5px;line-height:1.3;cursor:pointer}
+.tk .tt small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
+.tk .tt small .late{color:#b1707e;font-weight:600}
+.tk.done .tt{color:var(--ink-4);text-decoration:line-through}
+.tag{flex:none;font-size:11px;font-weight:650;color:var(--ui-accent);background:var(--ui-tint);border-radius:99px;padding:3px 9px}
+.quick{display:flex;gap:8px;margin:2px 0 6px}
+.quick .life-input{flex:1}
+.sec-h{font-size:11.5px;font-weight:750;letter-spacing:.9px;text-transform:uppercase;color:var(--ink-4);margin:18px 0 4px}
+.sec-h:first-child{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px dashed color-mix(in srgb,var(--ui-accent) 40%,transparent);background:transparent;border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;color:var(--ink-2,var(--ink));cursor:pointer}
+.chip:hover{background:var(--ui-tint);border-style:solid}
+.empty-mini{color:var(--ink-3);font-size:13.5px;padding:8px 0}
+/* casa: compras */
+.shop-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.shop-head{grid-template-columns:minmax(0,1fr)}}
+.shop-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.shop-sum>div{background:var(--ui-tint);border-radius:14px;padding:10px 12px}
+.shop-sum small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600}
+.shop-sum strong{font-size:clamp(16px,1.6vw,21px);font-weight:700;letter-spacing:-.4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.shop-sum>div:first-child strong{color:var(--ui-accent)}
+.shop-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.shop-acabou label{display:block;font-size:12px;font-weight:650;color:var(--ink-3);margin-bottom:6px}
+.shop-cats{columns:2 360px;column-gap:16px;margin-top:16px}
+.shop-cat{break-inside:avoid;margin:0 0 16px!important;padding:14px 16px!important;display:block}
+.shop-cat h3{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:0 0 6px}
+.shop-cat h3 .nm{cursor:pointer}
+.shop-cat h3 .st{font-size:12px;font-weight:650;color:var(--ui-accent);background:var(--ui-tint);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.si{display:grid;grid-template-columns:22px minmax(0,1fr) 92px 82px 26px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.si:first-of-type{border-top:0}
+.si input[type=checkbox]{appearance:none;width:22px;height:22px;margin:0;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--ui-accent) 45%,transparent);background:var(--ui-panel,#fff);display:grid;place-items:center;cursor:pointer}
+.si input[type=checkbox]:checked{background:var(--ui-accent);border-color:var(--ui-accent)}
+.si input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translate(0,-1px) rotate(45deg)}
+.si .f{border:1px solid transparent;background:transparent;border-radius:9px;padding:7px 8px;font:inherit;font-size:14px;color:var(--ink);width:100%;min-width:0}
+.si .f:hover{border-color:var(--line-strong,rgba(0,0,0,.08))}
+.si .f:focus{border-color:var(--ui-accent);background:var(--ui-panel,#fff);outline:0}
+.si .q,.si .p{font-size:12.5px;color:var(--ink-3);text-align:right}
+.si .x{border:0;background:none;color:var(--ink-4);cursor:pointer;font-size:16px;padding:0;opacity:.5}
+.si:hover .x{opacity:1}
+.si.on .f.n{text-decoration:line-through;color:var(--ink-4)}
+.hide-on .si.on{display:none}
+.si-add{display:flex;gap:6px;margin-top:6px}
+.si-add .life-input{padding:8px 12px;font-size:13.5px}
+@media(max-width:560px){.si{grid-template-columns:22px minmax(0,1fr) 70px 70px 22px;gap:4px}}
+@media(pointer:coarse){#view-life .si .f{min-height:40px;font-size:15px}}
+/* pra fazer hoje (Início) */
+.today-card .tk .tt{font-size:14px}
+</style>
+<script>
+/* ===================== CASA (tarefas + compras) e reorganização do menu da Vida ===================== */
+const CASA_AREAS={limpeza:'Limpeza',contas:'Contas',pet:'Olívia',manut:'Manutenção',casa:'Casa',pessoal:'Pessoal'};
+const CASA_REP={'':'Não repete',weekly:'Toda semana',biweekly:'A cada 15 dias',monthly:'Todo mês'};
+const CASA_SUG=[['Lavar roupa','limpeza','weekly'],['Trocar roupa de cama','limpeza','weekly'],['Limpar banheiro','limpeza','weekly'],['Aspirar e passar pano','limpeza','weekly'],['Trocar toalhas','limpeza','weekly'],['Tirar o lixo reciclável','limpeza','weekly'],['Limpar a geladeira','limpeza','monthly'],['Trocar areia da Olívia','pet','weekly'],['Comprar ração da Olívia','pet','monthly'],['Regar as plantas','casa','weekly'],['Pagar as contas do mês','contas','monthly'],['Organizar o guarda-roupa','casa','monthly']];
+const SHOP_SEED=[["Hortifruti",[["Alface","1 un",3.99],["Tomate","3 un",10.8],["Tomate cereja","300 g",14.99],["Cebola branca","400 g",5.2],["Cebola roxa","500 g",7.5],["Alho","2 cabeças",3.92],["Batata","800 g",8],["Cenoura","2 un",2.8],["Brócolis","1 un",5.99],["Abobrinha","1 un",1.79],["Limão","4 un",5.6],["Coentro","1 maço",3.99],["Cebolinha","1 maço",3.99],["Salsinha","1 maço",3.99],["Manjericão","1 maço",3.99]]],["Carnes e frios",[["Costelinha suína","500 g",15.95],["Linguiça de churrasco","500 g",10.95],["Calabresa grossa","600 g",11.99],["Calabresa fina","300 g",5.99],["Bacon","300 g",11.37]]],["Laticínios e refrigerados",[["Queijo muçarela","200 g",10.58],["Queijo parmesão","50 g ralado",6.39],["Requeijão","200 g",5.99],["Cream cheese","150 g",9.39],["Manteiga","200 g",9.99],["Massa de pastel","400 g",9.99]]],["Congelados",[["Batata frita congelada","400 g",9.79]]],["Mercearia",[["Arroz","2 kg",9.98],["Macarrão padre-nosso","500 g",4.59],["Macarrão gravatinha","500 g",4.49],["Macarrão parafuso","400 g",3.79],["Molho de tomate","3 sachês",5.07],["Milho verde","4 latas",11.96],["Creme de leite","4 caixinhas",13.96],["Leite condensado","1 un",6.99],["Farinha de trigo","1 kg",3.59],["Óleo de soja","900 ml",7.89],["Azeite","500 ml",27.98],["Maionese Heinz","390 g",17.99],["Ketchup Heinz","397 g",13.99],["Shoyu","150 ml",6.79],["Miojo galinha caipira","4 pacotes",11.16]]],["Temperos",[["Ajinomoto","100 g",5],["Páprica defumada","20 g",4.99],["Páprica picante","20 g",3.69],["Lemon pepper","30 g",5.29],["Orégano","10 g",4.59],["Chimichurri","20 g",4.49]]],["Lanches e café da manhã",[["Pão de forma","400 g",8.39],["Nescau","200 g",10.39],["Biscoito de maisena","175 g",3.79],["Mistura para cookies","350 g",8.39],["Batata palha","4 pacotes",25.56],["Chá Mate Leão pêssego","1,5 L",7]]],["Limpeza",[["Água sanitária","1 L",3.99],["Desinfetante","2 L",7.99],["Detergente","2 un",6.18],["Saco de lixo","30 L, 40 un",9.9]]],["Higiene e papel",[["Papel higiênico","4 rolos",7.39],["Papel toalha","2 rolos",4.99]]],["Olívia",[["Ração","850 g",21.9],["Patê","2 sachês",5.78]]]];
+const SHOP_EXTRA=[['Hortifruti','Banana'],['Hortifruti','Maçã'],['Laticínios e refrigerados','Leite'],['Laticínios e refrigerados','Ovos'],['Laticínios e refrigerados','Iogurte'],['Mercearia','Feijão'],['Mercearia','Açúcar'],['Mercearia','Café'],['Mercearia','Sal'],['Limpeza','Sabão em pó'],['Limpeza','Amaciante'],['Limpeza','Esponja'],['Higiene e papel','Shampoo'],['Higiene e papel','Condicionador'],['Higiene e papel','Sabonete'],['Higiene e papel','Pasta de dente'],['Higiene e papel','Desodorante'],['Olívia','Areia da Olívia']];
+function CASA(){const l=L();if(!l.casa||typeof l.casa!=='object')l.casa={};if(!Array.isArray(l.casa.tasks))l.casa.tasks=[];
+  if(!l.shop||typeof l.shop!=='object'){l.shop={cats:[],items:[],hist:{},hide:false};SHOP_SEED.forEach(([c,its])=>{const id=uid();l.shop.cats.push({id,name:c});its.forEach(([n,q,p])=>l.shop.items.push({id:uid(),cat:id,name:n,qty:q,price:p,on:false}));});}
+  if(!l.casa.priosMigrated){const p=(l.prios||{})[lt()]||[];p.forEach(x=>{if(x&&x.t)l.casa.tasks.push({id:uid(),title:x.t,area:'pessoal',date:lt(),repeat:'',done:!!x.done});});l.casa.priosMigrated=true;}
+  return l;}
+const brl=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const casaSave=()=>{save();renderLife();};
+/* ---------- tarefas ---------- */
+function nextDate(d,rep){const x=parseISODate(d||lt());if(rep==='weekly')return dateISO(dateAdd(x,7));if(rep==='biweekly')return dateISO(dateAdd(x,14));if(rep==='monthly'){const n=new Date(x);n.setMonth(n.getMonth()+1);return dateISO(n);}return d;}
+function taskAdd(title,date,area,repeat){title=(title||'').trim();if(!title)return;CASA().casa.tasks.push({id:uid(),title,area:area||'casa',date:date||'',repeat:repeat||'',done:false});casaSave();}
+function taskToggle(id){const t=CASA().casa.tasks.find(x=>x.id===id);if(!t)return;if(t.repeat&&!t.done){t.last=lt();t.date=nextDate(t.date&&t.date>lt()?t.date:lt(),t.repeat);toast(`Feito! Próxima: ${ldate(t.date,{weekday:'short',day:'2-digit',month:'short'})}`);}else{t.done=!t.done;t.doneAt=t.done?lt():'';}casaSave();}
+function taskRow(t,opts={}){const late=t.date&&t.date<lt()&&!t.done;const when=t.date?(t.date===lt()?'hoje':ldate(t.date,{weekday:'short',day:'2-digit',month:'short'})):'';return `<div class="tk ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="taskToggle('${t.id}')" aria-label="Concluir ${esc(t.title)}"><span class="tt" onclick="taskEdit('${t.id}')">${esc(t.title)}<small>${late?`<span class="late">atrasada · ${when}</span>`:when}${t.repeat?` · ${CASA_REP[t.repeat].toLowerCase()}`:''}</small></span>${opts.noTag?'':`<span class="tag">${CASA_AREAS[t.area]||'Casa'}</span>`}</div>`;}
+function taskEdit(id){const t=id?CASA().casa.tasks.find(x=>x.id===id):{title:'',area:'casa',date:lt(),repeat:''};lifeModal(`<p class="modal-kicker">Casa</p><h3>${id?'Editar tarefa':'Nova tarefa'}</h3>
+  <input class="life-input" id="tk-t" value="${esc(t.title)}" placeholder="Ex.: Limpar o banheiro">
+  <label class="life-label">Área</label><div class="life-chips" id="tk-a">${Object.entries(CASA_AREAS).map(([k,n])=>`<button type="button" class="life-chip ${t.area===k?'on':''}" data-k="${k}" onclick="document.querySelectorAll('#tk-a .life-chip').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${n}</button>`).join('')}</div>
+  <div class="life-row"><div style="flex:1"><label class="life-label">Dia</label><input class="life-input" type="date" id="tk-d" value="${t.date||''}"></div><div style="flex:1"><label class="life-label">Repetir</label><select class="life-input" id="tk-r">${Object.entries(CASA_REP).map(([k,n])=>`<option value="${k}" ${t.repeat===k?'selected':''}>${n}</option>`).join('')}</select></div></div>
+  <div class="quick-actions">${id?`<button type="button" onclick="taskDel('${id}')">Apagar</button>`:''}<button class="save" type="button" onclick="taskSave('${id||''}')">Salvar</button></div>`);}
+function taskSave(id){const title=document.getElementById('tk-t').value.trim();if(!title){toast('Escreva a tarefa');return;}const d={title,area:document.querySelector('#tk-a .on')?.dataset.k||'casa',date:document.getElementById('tk-d').value,repeat:document.getElementById('tk-r').value};if(id)Object.assign(CASA().casa.tasks.find(x=>x.id===id),d);else CASA().casa.tasks.push({id:uid(),done:false,...d});closeLifeModal();casaSave();}
+function taskDel(id){if(!confirm('Apagar esta tarefa?'))return;const c=CASA().casa;c.tasks=c.tasks.filter(x=>x.id!==id);closeLifeModal();casaSave();}
+function tasksHTML(){const ts=CASA().casa.tasks,t=lt(),wk=isoOffset(7);const open=ts.filter(x=>!x.done);
+  const hoje=open.filter(x=>x.date&&x.date<=t).sort((a,b)=>a.date<b.date?-1:1),prox=open.filter(x=>x.date>t&&x.date<=wk).sort((a,b)=>a.date<b.date?-1:1),depois=open.filter(x=>x.date>wk).sort((a,b)=>a.date<b.date?-1:1),sem=open.filter(x=>!x.date),feitas=ts.filter(x=>x.done).slice(-8).reverse(),rec=ts.filter(x=>x.repeat);
+  const have=new Set(ts.map(x=>x.title.toLowerCase()));const sug=CASA_SUG.filter(s=>!have.has(s[0].toLowerCase()));
+  const block=(title,list,empty)=>`<p class="sec-h">${title}${list.length?` · ${list.length}`:''}</p>${list.length?list.map(x=>taskRow(x)).join(''):`<p class="empty-mini">${empty}</p>`}`;
+  return `<div class="cs-grid"><div class="cs-col"><section class="liquid-panel"><div class="panel-heading"><h3>Tarefas da casa</h3><button type="button" onclick="taskEdit()">＋ Com detalhes</button></div>
+    <div class="quick"><input class="life-input" id="tk-quick" placeholder="Nova tarefa pra hoje… (Enter)" onkeydown="if(event.key==='Enter'){taskAdd(this.value,lt(),'casa','');}"><button class="life-btn" onclick="taskAdd(document.getElementById('tk-quick').value,lt(),'casa','')">Adicionar</button></div>
+    ${block('Hoje e atrasadas',hoje,'Nada pendente pra hoje.')}${block('Próximos 7 dias',prox,'Nada nos próximos dias.')}${depois.length?block('Mais pra frente',depois,''):''}${sem.length?block('Sem data',sem,''):''}
+    ${feitas.length?`<details style="margin-top:14px"><summary class="sec-h" style="cursor:pointer">Feitas recentemente · ${feitas.length}</summary>${feitas.map(x=>taskRow(x)).join('')}</details>`:''}</section></div>
+   <div class="cs-col"><section class="liquid-panel"><div class="panel-heading"><h3>Repetem sozinhas</h3><span>${rec.length}</span></div>${rec.length?rec.map(x=>`<div class="tk"><span class="tt" onclick="taskEdit('${x.id}')">${esc(x.title)}<small>${CASA_REP[x.repeat]} · próxima ${x.date?ldate(x.date):'sem data'}</small></span></div>`).join(''):'<p class="empty-mini">Tarefas que se repetem voltam sozinhas pra lista no dia certo.</p>'}</section>
+    ${sug.length?`<section class="liquid-panel"><div class="panel-heading"><h3>Sugestões</h3></div><p class="life-hint" style="margin:0 0 10px">Toque pra adicionar. Elas já vêm com repetição, e dá pra ajustar depois.</p><div class="chips">${sug.map(s=>`<button type="button" class="chip" onclick="taskAdd('${esc(s[0])}',lt(),'${s[1]}','${s[2]}')">＋ ${esc(s[0])}</button>`).join('')}</div></section>`:''}</div></div>`;}
+/* ---------- compras ---------- */
+function shop(){return CASA().shop;}
+function shopFind(name){const n=name.trim().toLowerCase();for(const it of shop().items)if(it.name.toLowerCase()===n)return it;return null;}
+function shopCatFor(name){const n=name.trim().toLowerCase(),s=shop();const it=s.items.find(i=>i.name.toLowerCase()===n);if(it)return it.cat;const h=s.hist[n];if(h&&s.cats.some(c=>c.id===h.cat))return h.cat;const ex=SHOP_EXTRA.find(e=>e[1].toLowerCase()===n)||SHOP_SEED.flatMap(([c,its])=>its.map(i=>[c,i[0]])).find(e=>e[1].toLowerCase()===n);if(ex){const c=s.cats.find(c=>c.name===ex[0]);if(c)return c.id;}let o=s.cats.find(c=>c.name==='Outros');if(!o){o={id:uid(),name:'Outros'};s.cats.push(o);}return o.id;}
+function shopAdd(name,cat){name=(name||'').trim();if(!name)return;const s=shop(),ex=shopFind(name);if(ex){if(ex.on){ex.on=false;toast(`${ex.name} voltou pra lista`);}else toast(`${ex.name} já está na lista`);casaSave();return;}const h=s.hist[name.toLowerCase()]||{};s.items.push({id:uid(),cat:cat||shopCatFor(name),name:name.charAt(0).toUpperCase()+name.slice(1),qty:h.qty||'',price:h.price||'',on:false,added:lt()});toast(`＋ ${name} na lista`);casaSave();setTimeout(()=>document.getElementById('shop-acabou')?.focus(),40);}
+function shopSet(id,f,v){const it=shop().items.find(i=>i.id===id);if(!it)return;if(f==='price')v=parseFloat(String(v).replace(/[^\d,.-]/g,'').replace(',','.'))||'';it[f]=v;save();if(f!=='name'&&f!=='qty')renderLife();}
+function shopToggle(id){const it=shop().items.find(i=>i.id===id);if(!it)return;it.on=!it.on;save();renderLife();}
+function shopDel(id){const s=shop();s.items=s.items.filter(i=>i.id!==id);casaSave();}
+function shopCatRename(id){const c=shop().cats.find(x=>x.id===id),v=prompt('Nome da categoria',c.name);if(v&&v.trim()){c.name=v.trim();casaSave();}}
+function shopCatDel(id){const s=shop(),n=s.items.filter(i=>i.cat===id).length;if(!confirm(n?`Apagar a categoria e os ${n} itens dela?`:'Apagar esta categoria?'))return;s.items=s.items.filter(i=>i.cat!==id);s.cats=s.cats.filter(c=>c.id!==id);casaSave();}
+function shopCatAdd(){const v=prompt('Nome da nova categoria (ex.: Farmácia)');if(v&&v.trim()){shop().cats.push({id:uid(),name:v.trim()});casaSave();}}
+function shopFinish(){const s=shop(),got=s.items.filter(i=>i.on);if(!got.length){toast('Nada marcado no carrinho ainda');return;}if(!confirm(`Terminou as compras? Os ${got.length} itens marcados saem da lista e viram sugestões pras próximas vezes.`))return;got.forEach(i=>{const k=i.name.toLowerCase(),h=s.hist[k]||{count:0};s.hist[k]={count:h.count+1,last:lt(),cat:i.cat,qty:i.qty,price:i.price,name:i.name};});s.items=s.items.filter(i=>!i.on);toast('🛒 Compras registradas');casaSave();}
+function shopUncheck(){shop().items.forEach(i=>i.on=false);casaSave();}
+function shopHTML(){const s=shop(),items=s.items,total=items.reduce((a,i)=>a+(Number(i.price)||0),0),cart=items.filter(i=>i.on).reduce((a,i)=>a+(Number(i.price)||0),0),done=items.filter(i=>i.on).length,pct=items.length?done/items.length*100:0;
+  const inList=new Set(items.map(i=>i.name.toLowerCase()));
+  const hist=Object.values(s.hist).filter(h=>!inList.has(h.name.toLowerCase())).sort((a,b)=>b.count-a.count).map(h=>h.name);
+  const base=[...SHOP_SEED.flatMap(([,its])=>its.map(i=>i[0])),...SHOP_EXTRA.map(e=>e[1])].filter(n=>!inList.has(n.toLowerCase())&&!hist.some(h=>h.toLowerCase()===n.toLowerCase()));
+  const sug=[...hist,...base].slice(0,16);
+  const cat=c=>{const its=items.filter(i=>i.cat===c.id);const sub=its.reduce((a,i)=>a+(Number(i.price)||0),0);return `<section class="liquid-panel shop-cat"><h3><span class="nm" onclick="shopCatRename('${c.id}')" title="Renomear">${esc(c.name)}</span><span style="display:flex;gap:6px;align-items:center"><span class="st">${sub?brl(sub):its.length+' itens'}</span><button class="life-btn ghost" style="padding:2px 6px" title="Apagar categoria" onclick="shopCatDel('${c.id}')">×</button></span></h3>
+    ${its.map(i=>`<div class="si ${i.on?'on':''}"><input type="checkbox" ${i.on?'checked':''} onchange="shopToggle('${i.id}')" aria-label="No carrinho: ${esc(i.name)}"><input class="f n" value="${esc(i.name)}" onchange="shopSet('${i.id}','name',this.value)" aria-label="Item"><input class="f q" value="${esc(i.qty||'')}" placeholder="qtd" onchange="shopSet('${i.id}','qty',this.value)" aria-label="Quantidade"><input class="f p" inputmode="decimal" value="${i.price?String(Number(i.price).toFixed(2)).replace('.',','):''}" placeholder="R$" onchange="shopSet('${i.id}','price',this.value)" aria-label="Preço"><button class="x" onclick="shopDel('${i.id}')" aria-label="Tirar da lista">×</button></div>`).join('')}
+    <div class="si-add"><input class="life-input" placeholder="＋ item" onkeydown="if(event.key==='Enter')shopAdd(this.value,'${c.id}')"></div></section>`;};
+  return `<section class="liquid-panel" style="padding:20px 22px!important;margin-bottom:0"><div class="shop-head"><div class="shop-acabou"><label for="shop-acabou">Acabou alguma coisa? Anote aqui ao longo do mês</label><div class="quick"><input class="life-input" id="shop-acabou" placeholder="Ex.: café, sabão em pó… (Enter)" onkeydown="if(event.key==='Enter'){shopAdd(this.value);}"><button class="life-btn" onclick="shopAdd(document.getElementById('shop-acabou').value)">Anotar</button></div>
+     ${sug.length?`<p class="sec-h" style="margin-top:12px">Sugestões</p><div class="chips">${sug.map(n=>`<button type="button" class="chip" onclick="shopAdd('${esc(n).replace(/'/g,"\\'")}')">＋ ${esc(n)}</button>`).join('')}</div>`:''}</div>
+    <div><div class="shop-sum"><div><small>Total estimado</small><strong>${brl(total)}</strong></div><div><small>No carrinho</small><strong>${brl(cart)}</strong></div><div><small>Falta</small><strong>${brl(total-cart)}</strong></div></div>
+     <div class="goal-meta" style="margin-top:10px"><span>${done} de ${items.length} itens no carrinho</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+     <div class="shop-tools"><button class="life-btn ${s.hide?'':'soft'}" onclick="shop().hide=!shop().hide;casaSave()">${s.hide?'Mostrar marcados':'Ocultar marcados'}</button><button class="life-btn soft" onclick="shopUncheck()">Desmarcar tudo</button><button class="life-btn soft" onclick="shopCatAdd()">＋ Categoria</button><button class="life-btn" onclick="shopFinish()">Terminei as compras</button></div></div></div></section>
+  <div class="shop-cats ${s.hide?'hide-on':''}">${s.cats.map(cat).join('')}</div>`;}
+/* ---------- "Pra fazer hoje" no Início, no lugar das prioridades ---------- */
+function todayCardHTML(){const ts=CASA().casa.tasks.filter(x=>!x.done&&x.date&&x.date<=lt()).sort((a,b)=>a.date<b.date?-1:1);const doneToday=CASA().casa.tasks.filter(x=>(x.done&&x.doneAt===lt())||x.last===lt()).length;
+  return `<section class="liquid-panel s4 today-card"><div class="panel-heading"><h3>Pra fazer hoje</h3><span>${doneToday?doneToday+' feita'+(doneToday>1?'s':''):''}</span></div>
+   <div class="quick"><input class="life-input" id="today-quick" placeholder="Adicionar… (Enter)" onkeydown="if(event.key==='Enter')taskAdd(this.value,lt(),'pessoal','')"></div>
+   ${ts.length?ts.slice(0,7).map(x=>taskRow(x,{noTag:true})).join(''):'<p class="empty-mini">Nada pendente. Anote aqui o que precisa resolver hoje.</p>'}${ts.length>7?`<button class="ck-add" onclick="goView('life','tarefas')">Ver todas (${ts.length})</button>`:`<button class="ck-add" onclick="goView('life','tarefas')">Tarefas da casa</button>`}</section>`;}
+(function(){const o=lifeStartHTML;lifeStartHTML=function(){let h=o.apply(this,arguments);return h.replace(/<section class="liquid-panel s4">(?:(?!<section)[\s\S])*?<h3>Prioridades pessoais<\/h3>[\s\S]*?<\/section>/,todayCardHTML());};})();
+/* ---------- menu: seções com abas ---------- */
+const LIFE_GROUPS={casa:['Casa',[['tarefas','Tarefas'],['compras','Compras']]],metas:['Metas',[['metas','Metas'],['desafio','Desafio'],['saude','Saúde e corpo'],['vision','Vision board']]],aprender:['Aprender',[['ingles','Inglês'],['leitura','Leitura']]]};
+const TAB_SUB={tarefas:'Tarefas da casa, com repetição automática.',compras:'Sua lista do mercado, editável, com o que foi acabando no mês.',metas:'O que você quer construir, e o próximo passo de cada coisa.',desafio:'Metas reais, um dia de cada vez.',saude:'Peso semanal, treinos, sono e energia.',vision:'Sua colagem de 2027.',ingles:'Lições curtas todo dia, com foco em escrever e falar.',leitura:'O que você está lendo, o que quer ler e o quanto já leu.'};
+const groupOf=t=>Object.keys(LIFE_GROUPS).find(g=>LIFE_GROUPS[g][1].some(([k])=>k===t));
+LIFE_PAGES2.tarefas=['Casa','',()=>tasksHTML()];LIFE_PAGES2.compras=['Casa','',()=>shopHTML()];
+SNAV.life.length=0;SNAV.life.push(['life','inicio','Início','⌂'],['life','g:casa','Casa','⌂'],['life','g:metas','Metas','☆'],['life','g:aprender','Aprender','Aa'],['projects','','Projetos pessoais','▣']);
+SNAV.life[1][3]='▤';
+(function(){const o=goView;goView=function(v,t){if(v==='life'&&t&&t.startsWith('g:')){const g=t.slice(2),l=CASA();l.groupTab=l.groupTab||{};t=l.groupTab[g]||LIFE_GROUPS[g][1][0][0];}if(v==='life'&&t&&!['inicio','hoje'].includes(t)&&!groupOf(t)&&!LIFE_PAGES2[t]&&!['saude','metas','desafio'].includes(t))t='inicio';return o.call(this,v,t);};})();
+(function(){const o=markSnav;markSnav=function(){const r=o.apply(this,arguments);try{const tab=L().tab,g=groupOf(tab);document.querySelectorAll('#nav .nav-group[data-group="life"] button').forEach(b=>{const bt=b.dataset.tab||'';const on=!!(state.ui.view==='life'&&(bt===tab||(g&&bt==='g:'+g)));if(b.dataset.view==='life')b.classList.toggle('active',on);});}catch(_){}return r;};})();
+function lifeGroupHeader(){const head=document.querySelector('#view-life>.new-page-head');if(!head)return;let bar=document.getElementById('life-gtabs');if(!bar){bar=document.createElement('div');bar.id='life-gtabs';head.querySelector('div')?.appendChild(bar);}const tab=L().tab,g=groupOf(tab);if(!g){bar.hidden=true;return;}const l=CASA();l.groupTab=l.groupTab||{};l.groupTab[g]=tab;head.style.display='';head.querySelector('h2').textContent=LIFE_GROUPS[g][0];document.getElementById('life-sub').textContent=TAB_SUB[tab]||'';bar.hidden=false;bar.innerHTML=LIFE_GROUPS[g][1].map(([k,n])=>`<button type="button" class="${k===tab?'on':''}" onclick="goView('life','${k}')">${n}</button>`).join('');}
+(function(){const o=renderLife;renderLife=function(){const r=o.apply(this,arguments);try{lifeGroupHeader();}catch(e){console.warn(e);}return r;};})();
+/* sem revisão da semana nas sugestões */
+reviewDue=function(){return false;};
+CASA();renderSnav();if(state.ui.view==='life'){if(['hobbies','review'].includes(L().tab))L().tab='inicio';renderLife();}
+</script>
 </body>
 </html>
