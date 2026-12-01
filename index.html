@@ -8574,5 +8574,41 @@ function homeColumns(){const view=document.getElementById('view-time');if(!view)
   if(side){const wp=view.querySelector('.waiting-panel'),strip=document.getElementById('dashboard-strip');if(wp&&wp.parentNode!==side)side.prepend(wp);if(sideOn&&strip)side.appendChild(strip);else if(strip&&isOn('resumo'))main.appendChild(strip);}}
 homeColumns();
 </script>
+<style id="home-bento-css">
+/* Home de trabalho em "bento": faixas encaixadas, cada linha com a mesma altura e sem sobra */
+html body #view-time #home-cols.bento{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important}
+html body #view-time #home-cols.bento>*{grid-column:span var(--bs,12)!important;min-width:0;margin:0!important;align-self:stretch!important}
+html body #view-time #home-cols.bento>.home-off{display:none!important}
+html body #view-time #home-cols.bento .waiting-panel{contain:size!important;min-height:340px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+html body #view-time #home-cols.bento .waiting-panel .awaiting-list{flex:1 1 0!important;overflow-y:auto!important;min-height:0!important;max-height:none!important;margin-right:-8px;padding-right:8px;display:block!important;scrollbar-width:thin}
+html body #view-time #home-cols.bento .waiting-panel .awaiting-list>*{flex:none!important}
+html body #view-time #home-cols.bento .dashboard-strip{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:12px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html body #view-time #home-cols.bento .dash-stat{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:flex-start!important;gap:6px!important;padding:16px 18px!important;border-radius:22px!important;background:rgba(255,255,255,.78)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 10px 30px -20px color-mix(in srgb,var(--ui-accent) 45%,transparent)!important;text-align:left!important;min-height:0!important}
+html body #view-time #home-cols.bento .dash-stat strong{font-size:30px!important;font-weight:700!important;letter-spacing:-.9px!important;line-height:1!important;color:var(--ui-accent)!important}
+html body #view-time #home-cols.bento .dash-stat span{font-size:12.5px!important;color:var(--ink-3)!important;line-height:1.3!important}
+html body #view-time #home-cols.bento .focus-panel .focus-empty, html body #view-time #home-cols.bento .focus-panel [class*="empty"]{min-height:0}
+.home-next{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;text-align:left}
+.home-next h4{font-size:11px;font-weight:750;letter-spacing:.9px;text-transform:uppercase;color:var(--ink-4);margin:0 0 6px}
+.home-next button{display:flex;gap:10px;width:100%;border:0;background:none;padding:7px 0;font:inherit;font-size:13.5px;text-align:left;cursor:pointer;color:var(--ink);border-bottom:1px solid var(--line)}
+.home-next button:last-child{border-bottom:0}.home-next small{flex:none;width:64px;color:var(--ui-accent);font-weight:650;font-size:12px}
+@media(max-width:1180px){html body #view-time #home-cols.bento>*{grid-column:span var(--bm,12)!important}}
+@media(max-width:760px){html body #view-time #home-cols.bento>*{grid-column:1/-1!important}html body #view-time #home-cols.bento .waiting-panel{contain:none;min-height:0}}
+</style>
+<script>
+function homeColumns(){const view=document.getElementById('view-time');if(!view)return;let cols=document.getElementById('home-cols');if(!cols){cols=document.createElement('div');cols.id='home-cols';const hero=view.querySelector('.home-hero');(hero||view.firstChild).insertAdjacentElement('afterend',cols);}
+  cols.className='bento';cols.querySelectorAll('#home-main-col,.home-pair').forEach(x=>{while(x.firstChild)cols.appendChild(x.firstChild);x.remove();});
+  const side=view.querySelector('.home-side-col');const wp=view.querySelector('.waiting-panel'),strip=document.getElementById('dashboard-strip');
+  const on=k=>getHomeBlocks().some(b=>b.k===k&&b.on);const el={hoje:view.querySelector('#home-today-panel'),atrasadas:view.querySelector('#home-overdue-panel'),resumo:strip,foco:view.querySelector('.focus-panel'),projetos:view.querySelector('.projects-summary-panel'),aguardando:wp};
+  // faixa 1: Hoje | Atrasadas | Resumo   faixa 2: Foco   faixa 3: Projetos | Aguardando
+  const r1=['hoje','atrasadas','resumo'].filter(on),base1={hoje:4,atrasadas:5,resumo:3},sum1=r1.reduce((a,k)=>a+base1[k],0);
+  const span={};r1.forEach(k=>span[k]=Math.round(base1[k]*12/sum1));if(r1.length){const d=12-r1.reduce((a,k)=>a+span[k],0);span[r1[r1.length-1]]+=d;}
+  span.foco=12;const r3=['projetos','aguardando'].filter(on);span.projetos=r3.length===2?8:12;span.aguardando=r3.length===2?4:12;
+  const mid={hoje:5,atrasadas:7,resumo:12,foco:12,projetos:7,aguardando:5};
+  ['hoje','atrasadas','resumo','foco','projetos','aguardando'].forEach(k=>{const e=el[k];if(!e)return;e.style.setProperty('--bs',span[k]||12);e.style.setProperty('--bm',mid[k]);e.classList.toggle('home-off',!on(k));e.classList.toggle('home-on',on(k));cols.appendChild(e);});
+  if(side&&!side.children.length)side.remove();}
+/* Hoje vazio mostra os próximos compromissos de trabalho, em vez de espaço em branco */
+(function(){const o=renderHomeToday;renderHomeToday=function(){const r=o.apply(this,arguments);try{const body=document.getElementById('home-today-body');if(body&&/Nada marcado para hoje/.test(body.textContent)&&!body.querySelector('.home-next')){const t=lt(),end=isoOffset(7);const next=allAgendaItems().filter(x=>x.date>t&&x.date<=end&&x.side!=='life'&&!x.done).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1).slice(0,4);if(next.length){const d=document.createElement('div');d.className='home-next';d.innerHTML='<h4>Próximos dias</h4>'+next.map(x=>`<button type="button" onclick="openAgenda('day','${x.date}')"><small>${ldate(x.date,{weekday:'short'})} ${esc(x.time||'')}</small><span>${esc(x.title)}</span></button>`).join('');body.appendChild(d);}}}catch(e){console.warn(e);}return r;};})();
+homeColumns();try{renderHomeToday();}catch(_){}
+</script>
 </body>
 </html>
