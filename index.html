@@ -577,6 +577,27 @@
     line-height: 1.4;
     min-height: 14px;
   }
+  .kcard-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kcard-meta { flex-direction: row !important; }
+  .kcard-meta .kc-chip { flex: none !important; width: auto !important; min-width: 0 !important; display: inline-block !important; margin: 0 !important; field-sizing: content; }
+  .kcard .note { white-space: pre-line; }
+  .kc-chip {
+    appearance: none; -webkit-appearance: none;
+    border: 1px solid var(--line); border-radius: 99px;
+    padding: 2px 9px; font: inherit; font-size: 11px; font-weight: 500;
+    color: var(--ink-2, var(--ink)); background: hsl(var(--mh) calc(0.35 * var(--mc)) 95%);
+    cursor: pointer; max-width: 100%;
+  }
+  .kc-chip.kc-format { background: hsl(var(--mh) calc(0.6 * var(--mc)) 92%); color: hsl(var(--mh) calc(0.9 * var(--mc)) 30%); border-color: transparent; }
+  .kc-chip.empty { background: transparent; color: var(--ink-4); border-style: dashed; border-color: var(--line); }
+  .kcard-cta { display: flex; gap: 6px; align-items: baseline; font-size: 12px; color: var(--ink-2, var(--ink)); }
+  .kcard-cta span { font-size: 10px; font-weight: 600; letter-spacing: .4px; color: var(--ink-4); }
+  .kcard-cta div { outline: none; flex: 1; min-height: 14px; }
+  .kcard-cta div:empty::before { content: 'ex.: fale com a gente no WhatsApp'; color: var(--ink-4); font-style: italic; }
+  .kcard.flash { box-shadow: 0 0 0 2px hsl(var(--mh) calc(1 * var(--mc)) 60%); transition: box-shadow .3s; }
+  .cal-post { display: flex; align-items: center; gap: 4px; }
+  .cal-post.done { opacity: .55; text-decoration: line-through; }
+  .cal-post-dot { width: 6px; height: 6px; border-radius: 99px; flex: none; }
   .kcard .note:empty::before {
     content: 'notas / próximo passo';
     color: var(--ink-4);
@@ -4110,7 +4131,7 @@ body.booting .main{opacity:0;transition:opacity .15s}
         </div>
         <div class="cal-grid" id="cal-grid"></div>
         <div class="cal-legend">
-          <span>Clique numa célula vazia pra agendar um post naquele dia · clique num post pra editar</span>
+          <span>Os cards do Kanban com data aparecem aqui (a bolinha mostra o status) · clique num card pra abrir no Kanban · clique numa célula vazia pra agendar um post</span>
         </div>
       </div>
     </section>
@@ -4556,6 +4577,16 @@ const CONTENT_STATUS_LABELS = {
 const CONTENT_STATUS_ORDER = ['ideia','producao','agendado','publicado'];
 function normalizeContentStatus(status) {
   return CONTENT_STATUS_ORDER.includes(status) ? status : CONTENT_STATUS_ORDER[0];
+}
+const CONTENT_FORMATS = ['Carrossel','Reels','Estático','Stories'];
+const CONTENT_FORMAT_ICON = { 'Carrossel':'▦', 'Reels':'▶', 'Estático':'◻', 'Stories':'◔' };
+const CONTENT_FORMAT_COLOR = { 'Carrossel':'sky', 'Reels':'pink', 'Estático':'amber', 'Stories':'mint' };
+const CONTENT_PILLARS = ['Marca & Bastidores','Produto','Educativo','Mercados','Prova social & Comunidade'];
+function contentDateLabel(iso) {
+  if (!iso) return '';
+  const [y,m,d] = iso.split('-').map(Number);
+  const wd = ['dom','seg','ter','qua','qui','sex','sáb'][new Date(y, m-1, d).getDay()];
+  return `${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')} · ${wd}`;
 }
 
 const DAYS = [
@@ -5613,7 +5644,8 @@ function renderContentKanban() {
     const col = document.createElement('div');
     col.className = 'column';
     col.dataset.status = status;
-    const items = state.content.items.filter(t => normalizeContentStatus(t.status) === status);
+    const items = state.content.items.filter(t => normalizeContentStatus(t.status) === status)
+      .slice().sort((a,b) => (a.date || '9999').localeCompare(b.date || '9999'));
     col.innerHTML = `
       <div class="col-head">
         <div class="col-title"><span class="col-dot" style="background:${CONTENT_STATUS_LABELS[status].dot}"></span>${CONTENT_STATUS_LABELS[status].label}</div>
@@ -5655,9 +5687,15 @@ function makeContentCard(t) {
   c.draggable = true;
   c.dataset.id = t.id;
   const dueInfo = dueStateFor(t.date);
+  const opt = (list, cur, ph) => `<option value="">${ph}</option>` + list.map(v => `<option value="${escapeHtml(v)}" ${v === cur ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('');
   c.innerHTML = `
+    <div class="kcard-meta">
+      <select class="kc-chip kc-format" data-f="format" title="Formato">${opt(CONTENT_FORMATS, t.format, 'Formato')}</select>
+      <select class="kc-chip kc-pillar" data-f="pillar" title="Pilar">${opt(CONTENT_PILLARS, t.pillar, 'Pilar')}</select>
+    </div>
     <div class="title" contenteditable="true">${escapeHtml(t.title)}</div>
     <div class="note" contenteditable="true">${escapeHtml(t.note || '')}</div>
+    <div class="kcard-cta"><span>CTA</span><div contenteditable="true">${escapeHtml(t.cta || '')}</div></div>
     <div class="kcard-date ${dueInfo.cls}">
       <input type="date" value="${t.date || ''}" />
     </div>
@@ -5672,6 +5710,13 @@ function makeContentCard(t) {
   const title = c.querySelector('.title');
   const note  = c.querySelector('.note');
   const dateInput = c.querySelector('.kcard-date input');
+  c.querySelectorAll('.kc-chip').forEach(sel => {
+    sel.classList.toggle('empty', !sel.value);
+    sel.addEventListener('mousedown', e => e.stopPropagation());
+    sel.addEventListener('change', () => { t[sel.dataset.f] = sel.value; sel.classList.toggle('empty', !sel.value); save(); });
+  });
+  const ctaEl = c.querySelector('.kcard-cta div');
+  autosaveEditable(ctaEl, () => { t.cta = ctaEl.innerText.trim(); save(); });
   autosaveEditable(title, () => { t.title = title.innerText.trim() || 'sem título'; save(); renderFocus(); });
   autosaveEditable(note,  () => { t.note  = note.innerText.trim(); save(); });
   dateInput.addEventListener('change', () => {
@@ -6151,6 +6196,18 @@ function renderContentCalendar() {
       });
       cell.appendChild(pill);
     });
+    (state.content.items || []).filter(t => t.date === dateStr).forEach(t => {
+      const pill = document.createElement('div');
+      const st = normalizeContentStatus(t.status);
+      pill.className = 'cal-event cal-post' + (st === 'publicado' ? ' done' : '');
+      const c = BLOCK_COLORS[CONTENT_FORMAT_COLOR[t.format]] || BLOCK_COLORS.lilac;
+      pill.style.background = c.bg;
+      pill.style.color = c.ink;
+      pill.title = [t.title, t.format, t.pillar, CONTENT_STATUS_LABELS[st].label].filter(Boolean).join(' · ');
+      pill.innerHTML = `<i class="cal-post-dot" style="background:${CONTENT_STATUS_LABELS[st].dot}"></i>${t.format ? CONTENT_FORMAT_ICON[t.format] + ' ' : ''}${escapeHtml(t.title)}`;
+      pill.addEventListener('click', (e) => { e.stopPropagation(); openContentCardFromCalendar(t.id); });
+      cell.appendChild(pill);
+    });
     cell.addEventListener('click', (e) => {
       if (e.target === cell || e.target === dayNum) openCalEventModal(null, dateStr);
     });
@@ -6162,6 +6219,14 @@ function renderContentCalendar() {
     const cell = makeCalCell(i, true);
     grid.appendChild(cell);
   }
+}
+function openContentCardFromCalendar(id) {
+  state.ui.redesTab = 'kanban';
+  document.querySelectorAll('.filter-bar .pill').forEach(x => x.classList.toggle('active', x.dataset.filter === 'kanban'));
+  save();
+  updateRedesView();
+  const card = document.querySelector(`#kanban .kcard[data-id="${CSS.escape(String(id))}"]`);
+  if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1600); }
 }
 function makeCalCell(day, outside) {
   const cell = document.createElement('div');
