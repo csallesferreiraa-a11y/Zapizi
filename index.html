@@ -4581,7 +4581,7 @@ function normalizeContentStatus(status) {
 const CONTENT_FORMATS = ['Carrossel','Reels','Estático','Stories'];
 const CONTENT_FORMAT_ICON = { 'Carrossel':'▦', 'Reels':'▶', 'Estático':'◻', 'Stories':'◔' };
 const CONTENT_FORMAT_COLOR = { 'Carrossel':'sky', 'Reels':'pink', 'Estático':'amber', 'Stories':'mint' };
-const CONTENT_PILLARS = ['Marca & Bastidores','Produto','Educativo','Mercados','Prova social & Comunidade'];
+const CONTENT_PILLARS = ['Grua','Entretenimento','Food & Beverage','Automotive','Fabricantes','Geral / institucional'];
 function contentDateLabel(iso) {
   if (!iso) return '';
   const [y,m,d] = iso.split('-').map(Number);
@@ -5691,7 +5691,7 @@ function makeContentCard(t) {
   c.innerHTML = `
     <div class="kcard-meta">
       <select class="kc-chip kc-format" data-f="format" title="Formato">${opt(CONTENT_FORMATS, t.format, 'Formato')}</select>
-      <select class="kc-chip kc-pillar" data-f="pillar" title="Pilar">${opt(CONTENT_PILLARS, t.pillar, 'Pilar')}</select>
+      <select class="kc-chip kc-pillar" data-f="pillar" title="Vertical">${opt(CONTENT_PILLARS, t.pillar, 'Vertical')}</select>
     </div>
     <div class="title" contenteditable="true">${escapeHtml(t.title)}</div>
     <div class="note" contenteditable="true">${escapeHtml(t.note || '')}</div>
